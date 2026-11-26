@@ -23,7 +23,7 @@ pwa_head=head.replace("<title>Çiftçi Dostum</title>","""<title>Çiftçi Dostum
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/favicon.png">""")
 assert pwa_head!=head
-pwa=pwa_head+'<script src="config.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>\n<script>\n'+core+open(SRC+"platform.js").read()+"\nPLATFORM.boot();\n</script></body></html>"
+pwa=pwa_head+'<script src="config.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>\n<script>\n'+'window.CD_BUILD="'+build+'";\n'+core+open(SRC+"platform.js").read()+"\nPLATFORM.boot();\n</script></body></html>"
 open(os.path.join(ROOT,"site","index.html"),"w").write(pwa)
 sw=open(os.path.join(ROOT,"site","sw.js")).read()
 sw=re.sub(r'const VERSION = "[^"]*";','const VERSION = "%s";'%build,sw)

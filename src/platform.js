@@ -172,7 +172,8 @@ function start(){if(booted)return;booted=true;hideGate();
 P.boot=async function(){
   if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY||!window.supabase){document.getElementById("main").innerHTML=`<div class="alert r" style="margin:20px"><span class="ic">⚙️</span><div><b>Kurulum tamamlanmamış.</b> config.js dosyasına Supabase adresini ve anahtarını yazın${window.supabase?"":" (veya internet bağlantısını kontrol edin)"}.</div></div>`;return}
   P.sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(reg=>{reg.addEventListener("updatefound",()=>{const n=reg.installing;n&&n.addEventListener("statechange",()=>{if(n.state==="installed"&&navigator.serviceWorker.controller&&window.toast)toast("Yeni sürüm indirildi; uygulamayı kapatıp açınca etkin olur.")})})}).catch(()=>{});
+  if("serviceWorker" in navigator){const hadCtl=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtl&&!rl){rl=true;location.reload()}});
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{try{reg.update()}catch(e){}document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")try{reg.update()}catch(e){}});reg.addEventListener("updatefound",()=>{const n=reg.installing;n&&n.addEventListener("statechange",()=>{if(n.state==="installed"&&navigator.serviceWorker.controller&&window.toast)toast("Yeni sürüm yükleniyor…")})})}).catch(()=>{})};
   P.sb.auth.onAuthStateChange((ev,s)=>{
     if(ev==="PASSWORD_RECOVERY"){gateMode="newpw";showGate();return}
     if(s&&s.user&&!booted&&gateMode!=="newpw"){UID=s.user.id;P.user=s.user;start()}

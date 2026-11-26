@@ -1,6 +1,6 @@
 /* ===================== HESABIM: abonelik, havale/EFT, bildirimler (yalnızca web uygulaması sürümünde etkin) ===================== */
 TITLES.hesabim="👤 Hesabım";
-if(window.PLATFORM)TOOLS.unshift(["hesabim","👤","Hesabım"]);
+if(window.CD_CFG)TOOLS.unshift(["hesabim","👤","Hesabım"]);
 const HS2={plans:null,set:null,pays:null,push:null,loading:false};
 function fmtTL(n){return Number(n||0).toLocaleString("tr-TR",{minimumFractionDigits:0,maximumFractionDigits:2})+" ₺"}
 function accountBanner(){const P=window.PLATFORM;if(!P||!P.acc)return "";const a=P.acc;
@@ -26,7 +26,7 @@ VIEWS.hesabim=()=>{const P=window.PLATFORM;
   ${(HS2.pays||[]).filter(p=>!["awaiting","pending"].includes(p.status)).length?`<h2>🧾 Ödeme geçmişi</h2><div class="card">${HS2.pays.filter(p=>!["awaiting","pending"].includes(p.status)).map(p=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1" class="sm">${fmtD(p.created_at)} · ${esc(p.plans?p.plans.name:"")}<div class="xs mut">${p.ref_code}${p.admin_note?" · "+esc(p.admin_note):""}</div></span><span class="tag ${PST[p.status][2]}">${PST[p.status][0]} ${PST[p.status][1]}</span><b class="sm" style="margin-left:6px">${fmtTL(p.amount)}</b></div>`).join("")}</div>`:""}
   ${sup.email||sup.whatsapp?`<h2>💬 Destek</h2><div class="card sm">${sup.whatsapp?`<a class="btn ghost sm" href="https://wa.me/${esc(String(sup.whatsapp).replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a> `:""}${sup.email?`<a class="btn ghost sm" href="mailto:${esc(sup.email)}">E-posta</a>`:""}</div>`:""}
   <div class="row" style="gap:6px;margin-top:14px"><button class="btn ghost" style="flex:1" data-act="acExport">⬇️ Verilerimi indir</button><button class="btn ghost" style="flex:1" data-act="acOut">Çıkış yap</button></div>
-  <p class="xs mut" style="margin-top:8px">Hesabınızın ve verilerinizin silinmesini istiyorsanız destek adresine yazın.</p>`};
+  <p class="xs mut" style="margin-top:8px">Hesabınızın ve verilerinizin silinmesini istiyorsanız destek adresine yazın.</p><p class="xs mut" style="text-align:center">Sürüm ${esc(window.CD_BUILD||"-")}</p>`};
 function payCard(p,bank){const st=PST[p.status];
   return `<div class="card" style="border:2px solid var(--${p.status==="pending"?"blue":"amber"})"><div class="row"><b style="flex:1">${st[0]} ${st[1]}</b><span class="tag">${esc(p.plans?p.plans.name:"")}</span></div>
   ${p.status==="awaiting"?`<p class="sm">Aşağıdaki hesaba <b>${fmtTL(p.amount)}</b> gönderin. <b>Açıklama</b> kısmına yalnızca referans kodunu yazın:</p>

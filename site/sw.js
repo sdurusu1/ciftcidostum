@@ -1,5 +1,5 @@
 /* Çiftçi Dostum servis çalışanı: çevrimdışı çalışma + bildirimler */
-const VERSION = "20261126205245";
+const VERSION = "20261126210532";
 const CACHE = "cd-" + VERSION;
 const BASE = self.registration.scope; // ör. https://kullanici.github.io/ciftcidostum/
 const U = (p) => new URL(p, BASE).href;
