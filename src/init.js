@@ -1,0 +1,3 @@
+/* BAŞLAT */
+render();
+initCaps();

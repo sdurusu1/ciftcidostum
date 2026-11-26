@@ -1,0 +1,20 @@
+# site/ klasörü değişince Cloudflare Pages'e (ciftcidostum.durusular.com) otomatik yayınlar.
+# Gerekli GitHub sırrı: CLOUDFLARE_API_TOKEN (Cloudflare → My Profile → API Tokens → "Cloudflare Pages: Edit" izinli)
+name: Cloudflare'a yayınla
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+concurrency: { group: deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yayınla
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: f0ef7ec9ba4e63b5a021c7d2981d411a
+          command: pages deploy site --project-name=ciftcidostum --branch=main --commit-dirty=true
